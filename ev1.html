@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LRJ Envelope</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #708090, #FF0000);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      position: relative;
+      /* Added these to ensure the envelope inside stays centered */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #FFFFFF;
+    }
+
+    .envelope {
+      position: relative;
+      width: 260px;
+      height: 180px;
+      background: #7393B3;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+      /* Added margin auto to prevent shifting */
+      margin: 0 auto;
+    }
+
+    .envelope:hover {
+      transform: scale(1.05);
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #36454F;
+      clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 0, 0 0);
+      transition: transform 0.6s ease;
+      transform-origin: top;
+      z-index: 2;
+    }
+
+    .envelope.open .flap {
+      transform: rotateX(180deg);
+    }
+
+    .letter {
+      position: absolute;
+      bottom: -120%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      background: #FFFFFF;
+      border-radius: 6px;
+      padding: 18px;
+      font-size: 12px;
+      color: #333;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      transition: bottom 0.6s ease;
+      white-space: pre-wrap;
+      text-align: left;
+      line-height: 1.7;
+      z-index: 1;
+    }
+
+    .envelope.open .letter {
+      bottom: 8px;
+    }
+
+    .hint {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #FFFFFF;
+    }
+
+    .heart {
+      position: absolute;
+      color: #FFFFFF;
+      font-size: 18px;
+      animation: floatUp 2.5s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-120px) scale(1.8);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>May letter ako sainyo guys! </h1>
+    <div class="envelope" id="envelope">
+      <div class="flap"></div>
+      <div class="letter" id="letter"></div>
+    </div>
+    <div class="hint">Pindutin niyo para gumana.</div>
+  </div>  
+  
+  <script>
+    const envelope = document.getElementById('envelope');
+    const letter = document.getElementById('letter');
+
+    const text = `Hi sainyo Jermaine, Raya and Lhypa!
+  
+  It was so easy to fell in love, but never too easy to getaway with that feeling especially when both of you does not feel the same way. With this, much better to hide our feelings toward someone, however, this action will torture us inside and will haunt us and keep us awake at night kaya this month of love IT IS BETTER NOT TO FALL IN LOVE😘`;
+
+    let index = 0;
+    let typed = false;
+
+    function typeText() {
+      if (index < text.length) {
+        letter.textContent += text.charAt(index);
+        index++;
+        setTimeout(typeText, 100);
+      }
+    }
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = '❤';
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.bottom = '0px';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 2500);
+    }
+
+    envelope.addEventListener('click', () => {
+      envelope.classList.toggle('open');
+
+      if (!typed) {
+        typed = true;
+        typeText();
+        for (let i = 0; i < 25; i++) {
+          setTimeout(createHeart, i * 120);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
